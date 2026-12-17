@@ -1,26 +1,28 @@
 /*
- * Launcher downloads — the only file to edit when a build is ready.
- *
- * Leave `url` empty and the button on /launcher.html says "Not available yet".
- * Fill it in and the button becomes a real download.
+ * Launcher downloads.
  *
  * The builds are too big to keep in this repo (about 47 MB each), so they are
- * attached to a GitHub release of this repo, one release per launcher version,
- * tagged launcher-v<version>. For a new version: make the release, attach the
- * files under the same names, then change `version` here and the tag in each url.
+ * attached to GitHub releases of this repo, tagged launcher-v<version>.
+ * The links below always serve the newest release, so a new version needs no
+ * change here: make the release and attach the files under the same names.
  *
+ *   gh release create launcher-v0.3.0 ZetsukaeLauncherSetup.exe SHA256SUMS.txt --repo Zetsukae/zetsukae.com
+ *
+ * Leave a `url` empty and its button says "Not available yet".
  * `note` is optional: one line shown under the button.
  */
 window.ZETSUKAE = {
   launcher: {
-    version: '0.2.0', // shown above the buttons
+    // Where the page reads the newest version number from (the release's tag).
+    latest: 'https://api.github.com/repos/Zetsukae/zetsukae.com/releases/latest',
+    version: '', // only to show a fixed number instead
     windows: {
-      url: 'https://github.com/Zetsukae/zetsukae.com/releases/download/launcher-v0.2.0/ZetsukaeLauncherSetup.exe',
+      url: 'https://github.com/Zetsukae/zetsukae.com/releases/latest/download/ZetsukaeLauncherSetup.exe',
       note: 'Windows may say the publisher is unknown. Choose "More info", then "Run anyway".',
     },
     linux: {
       // Ready when the Linux build has been tried on a real Linux system:
-      // 'https://github.com/Zetsukae/zetsukae.com/releases/download/launcher-v0.2.0/ZetsukaeLauncher-linux-x64'
+      // 'https://github.com/Zetsukae/zetsukae.com/releases/latest/download/ZetsukaeLauncher-linux-x64'
       url: '',
       note: '',
     },

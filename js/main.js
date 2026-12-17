@@ -63,10 +63,28 @@
   var notice = document.getElementById('release-notice');
   if (notice && available > 0) notice.hidden = true;
 
+  /* The version tag: a fixed number from config.js, or the newest release's tag.
+     If the number can't be read, the tag simply stays away. */
   var version = document.getElementById('release-version');
-  if (version && launcher.version && available > 0) {
-    version.textContent = 'Version ' + launcher.version;
+
+  function showVersion(number) {
+    if (!version || !number) return;
+    version.textContent = 'Version ' + number;
     version.hidden = false;
+  }
+
+  if (available > 0) {
+    if (launcher.version) {
+      showVersion(launcher.version);
+    } else if (launcher.latest && window.fetch) {
+      fetch(launcher.latest, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (answer) { return answer.ok ? answer.json() : null; })
+        .then(function (release) {
+          var found = release && /(\d+(?:\.\d+)+)/.exec(release.tag_name || '');
+          if (found) showVersion(found[1]);
+        })
+        .catch(function () {});
+    }
   }
 
   /* Point out the visitor's own system. */
