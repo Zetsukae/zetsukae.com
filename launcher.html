@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zetsukae Launcher – download for Windows and Linux</title>
+  <meta name="description" content="Download the Zetsukae Launcher for Windows or Linux.">
+  <meta property="og:title" content="Zetsukae Launcher – download for Windows and Linux">
+  <meta property="og:description" content="Download the Zetsukae Launcher for Windows or Linux.">
+  <meta property="og:image" content="https://zetsukae.com/img/avatar.webp">
+  <meta name="theme-color" content="#2b2730">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Chalk filters: "rough" wobbles drawn boxes, "boil" is re-seeded by main.js,
+       "chalk-logo" lifts the white doodle out of the avatar's grey background. -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="boil" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence id="boil-noise" type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="chalk-logo" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 0.957  0 0 0 0 0.941  0 0 0 0 0.91  2 2 2 0 -3.2"/>
+      </filter>
+      <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z"/></symbol>
+      <symbol id="os-windows" viewBox="0 0 24 24"><path d="M2 4.5l8.5-1.2v8.2H2zm9.7-1.4L22 1.6v9.9H11.7zM2 12.7h8.5v8.1L2 19.6zm9.7 0H22v9.8l-10.3-1.5z"/></symbol>
+      <symbol id="os-linux" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.2C9.2 1.2 7.4 3.4 7.4 6.2c0 1.6.2 2.7-.7 4.2C5.4 12.6 4 15 4 17.6c0 1.7.9 3 2.4 3.7h11.2c1.5-.7 2.4-2 2.4-3.7 0-2.6-1.4-5-2.7-7.2-.9-1.5-.7-2.6-.7-4.2 0-2.8-1.8-5-4.6-5zM12 10.4c-2.1 0-3.6 2.5-3.6 5.4 0 2.3 1.4 4 3.6 4s3.6-1.7 3.6-4c0-2.9-1.5-5.4-3.6-5.4zM10.2 4.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM13.8 4.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 6.9l2 1.3-2 1.3-2-1.3z"/><path d="M4.2 20.2c1.7-.8 4-.5 5.200.9.6.7.1 1.7-.9 1.7H4.3c-1.5 0-1.7-1.9-.1-2.6zM19.8 20.2c-1.7-.8-4-.5-5.200.9-.6.7-.1 1.700.9 1.7h4.2c1.5 0 1.7-1.900.1-2.6z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="top wrap">
+    <a class="brand" href="index.html">zetsukae</a>
+    <nav aria-label="Main">
+      <a href="https://underfang.com">Underfang</a>
+      <a href="launcher.html" aria-current="page">Launcher</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap">
+      <h1>Zetsukae Launcher</h1>
+      <!-- PLACEHOLDER COPY: describe what the launcher does in your own words. -->
+      <p>One app to install my games and keep them up to date. Pick your system below.</p>
+      <p class="notice" id="release-notice">The first release isn't out yet. Check back soon.</p>
+      <p class="notice" id="release-version" hidden></p>
+    </section>
+
+    <!-- Download links are set in js/config.js. With no link, the placeholder below stays. -->
+    <section class="downloads wrap" aria-label="Downloads">
+      <article class="dl" data-platform="windows">
+        <svg class="dl-icon" aria-hidden="true"><use href="#os-windows"/></svg>
+        <h2>Windows</h2>
+        <p class="req">Windows 10 or 11, 64-bit</p>
+        <p class="yours">This looks like your system.</p>
+        <span class="btn btn-off" data-download="windows" data-label="Windows">Not available yet</span>
+      </article>
+
+      <article class="dl" data-platform="linux">
+        <svg class="dl-icon" aria-hidden="true"><use href="#os-linux"/></svg>
+        <h2>Linux</h2>
+        <p class="req">64-bit (x86_64)</p>
+        <p class="yours">This looks like your system.</p>
+        <span class="btn btn-off" data-download="linux" data-label="Linux">Not available yet</span>
+      </article>
+    </section>
+
+    <p class="after wrap">Something not working? Write to <a href="mailto:contact@zetsukae.com">contact@zetsukae.com</a>.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 Zetsukae</span>
+      <span><a href="https://github.com/Zetsukae">GitHub</a> &nbsp;/&nbsp; <a href="mailto:contact@zetsukae.com">contact@zetsukae.com</a></span>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

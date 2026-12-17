@@ -1,55 +1,36 @@
-# Zetsukae.com - Official Source Code
+# zetsukae.com
 
-This is the official source code repository for [zetsukae.com](https://zetsukae.com), a modern personal blog built with **Astro 5** and the **Koharu** theme.
+The source of [zetsukae.com](https://zetsukae.com): a small hub that points to
+[Underfang](https://underfang.com) and to the Zetsukae Launcher downloads.
 
-## Overview
+Plain HTML, CSS and JavaScript. No framework, no build step, nothing to install.
 
-- **Website**: https://zetsukae.com
-- **Framework**: [Astro 5](https://astro.build/)
-- **Theme**: [Astro Koharu](https://github.com/cosZone/astro-koharu)
-- **Deployment**: GitHub Pages
-- **Languages**: 🇫🇷 French, 🇬🇧 English, 🇨🇳 Chinese, 🇯🇵 Japanese
+## Files
 
-## Features
+| File | What it is |
+| --- | --- |
+| `index.html` | Home page |
+| `launcher.html` | Launcher download page (Windows and Linux) |
+| `404.html` | Page shown for unknown addresses |
+| `css/style.css` | All styles; colours and fonts are variables at the top |
+| `js/config.js` | **Launcher download links** |
+| `js/main.js` | Chalk animation and download buttons |
+| `downloads/` | Optional place for launcher builds |
 
-- Modern, responsive design
-- Multilingual support (FR, EN, ZH, JA)
-- Full-text search with Pagefind
-- Dark/Light theme toggle
-- Beautiful styled RSS feed
-- Optimized performance
-- Static site generation
-- Mobile-friendly interface
+## Publishing a launcher build
 
-## Technology Stack
+Open `js/config.js` and fill in the `url` for Windows and/or Linux. While a `url`
+is empty, its button says "Not available yet".
 
-- **Astro 5.x** - Modern web framework
-- **React** - For interactive components
-- **TypeScript** - Type-safe code
-- **Tailwind CSS** - Utility-first CSS framework
-- **Pagefind** - Client-side search
-- **Biome** - Code quality and formatting
+## Preview locally
 
-## License
+```bash
+python3 -m http.server 4321
+```
 
-### Source Code
+Then open http://localhost:4321.
 
-**GNU Affero General Public License v3.0 (AGPL-3.0)**
+## Deploy
 
-This project uses the [Astro Koharu](https://github.com/cosZone/astro-koharu) theme, which is licensed under AGPL-3.0. All source code in this repository, including modifications and extensions, is governed by the same AGPL-3.0 license.
-
-For the full license text, see the [LICENSE](./LICENSE) file in this repository.
-
-### Content (Blog Posts, Articles)
-
-**© 2026 Zetsukae. All Rights Reserved.**
-
-Blog content, articles, and personal data are proprietary and confidential. Unauthorized copying, reproduction, distribution, or modification of any content is strictly prohibited without explicit written permission from the copyright holder.
-
-### Third-Party Licenses
-
-This project is built upon the [Astro Koharu](https://github.com/cosZone/astro-koharu) theme (AGPL-3.0). For details about the theme's license and terms, please refer to the original repository.
-
----
-
-**Last Updated**: March 6, 2026
+Pushing to `main` publishes the repository to GitHub Pages
+(`.github/workflows/deploy.yml`).
