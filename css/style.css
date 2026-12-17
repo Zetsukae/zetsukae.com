@@ -123,6 +123,8 @@ a { color: inherit; }
 .btn-star { background: var(--star); border-color: var(--star); color: var(--board-deep); }
 .btn-star:hover { background: var(--chalk); border-color: var(--chalk); }
 
+.btn-icon { min-width: 3.25rem; padding-inline: 0.8rem; }
+
 .btn-off,
 .btn-off:hover {
   border-style: dashed;
