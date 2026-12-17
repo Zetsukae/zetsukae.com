@@ -16,6 +16,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing to install.
 | `js/config.js` | **Launcher download links** |
 | `js/main.js` | Chalk animation and download buttons |
 | `downloads/` | Optional place for launcher builds |
+| `flatpak/` | The Linux Flatpak and its updates, made by the launcher's `flatpak\build.ps1`; never edit by hand |
 
 ## Publishing a launcher build
 

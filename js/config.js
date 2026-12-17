@@ -8,8 +8,12 @@
  *
  *   gh release create launcher-v0.3.0 ZetsukaeLauncherSetup.exe ZetsukaeLauncher-linux-x64 SHA256SUMS.txt --repo Zetsukae/zetsukae.com
  *
+ * The Flatpak is the exception: it is in this repo's flatpak/ folder, which the
+ * launcher's flatpak\build.ps1 fills. Push that folder to put a new version out.
+ *
  * Leave a `url` empty and its button says "Not available yet".
- * `note` is optional: one line shown under the button.
+ * Optional: `button` (its words), `note` (a line under it), `command` (something to
+ * type, under the note) and `other` (a second, quieter download).
  */
 window.ZETSUKAE = {
   launcher: {
@@ -21,8 +25,15 @@ window.ZETSUKAE = {
       note: 'Windows may say the publisher is unknown. Choose "More info", then "Run anyway".',
     },
     linux: {
-      url: 'https://github.com/Zetsukae/zetsukae.com/releases/latest/download/ZetsukaeLauncher-linux-x64',
-      note: 'One file, nothing to install. Make it executable first: chmod +x ZetsukaeLauncher-linux-x64',
+      url: 'flatpak/zetsukae-launcher.flatpakref',
+      button: 'Download the Flatpak',
+      note: 'Open it with your software centre, or run the line below. It updates along with your other apps.',
+      command: 'flatpak install https://zetsukae.com/flatpak/zetsukae-launcher.flatpakref',
+      other: {
+        url: 'https://github.com/Zetsukae/zetsukae.com/releases/latest/download/ZetsukaeLauncher-linux-x64',
+        text: 'No Flatpak? Get the plain program',
+        note: 'Make it executable, then run it. This one updates itself.',
+      },
     },
   },
 };

@@ -48,15 +48,26 @@
     link.className = 'btn btn-star';
     link.href = entry.url;
     link.setAttribute('download', '');
-    link.textContent = 'Download for ' + slot.getAttribute('data-label');
+    link.textContent = entry.button || 'Download for ' + slot.getAttribute('data-label');
     slot.replaceWith(link);
     available += 1;
 
-    if (entry.note) {
-      var note = document.createElement('p');
-      note.className = 'req dl-note';
-      note.textContent = entry.note;
-      link.after(note);
+    var card = link.parentNode;
+    function add(tag, className, text, parent) {
+      var part = document.createElement(tag);
+      part.className = className;
+      part.textContent = text;
+      (parent || card).appendChild(part);
+      return part;
+    }
+    if (entry.note) add('p', 'req dl-note', entry.note);
+    if (entry.command) add('code', 'dl-command', entry.command);
+    if (entry.other && entry.other.url) {
+      var other = add('p', 'req dl-note dl-other', '');
+      var second = add('a', '', entry.other.text, other);
+      second.href = entry.other.url;
+      second.setAttribute('download', '');
+      if (entry.other.note) add('span', '', entry.other.note, other);
     }
   });
 

@@ -294,6 +294,19 @@ a { color: inherit; }
 .dl .req { color: var(--dust); }
 .dl .btn { margin-top: 0.75rem; }
 .dl .dl-note { font-size: 1rem; max-width: 22rem; }
+.dl-command {
+  max-width: 100%;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px 15px 11px 16px;
+  background: var(--board-deep);
+  color: var(--chalk);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+  user-select: all; /* one click takes the whole line */
+}
+.dl-other { margin-top: 0.5rem; }
+.dl-other a { display: block; color: var(--chalk); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.dl-other a:hover { color: var(--star); }
 .dl .yours { display: none; font-size: 1rem; color: var(--star); }
 .dl.is-yours .yours { display: block; }
 

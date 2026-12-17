@@ -1,0 +1,2 @@
+# Signed, so every byte has to stay as it is: Git must not change line endings in here.
+flatpak/** -text
