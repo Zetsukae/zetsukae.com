@@ -6,7 +6,7 @@
  * The links below always serve the newest release, so a new version needs no
  * change here: make the release and attach the files under the same names.
  *
- *   gh release create launcher-v0.3.0 ZetsukaeLauncherSetup.exe ZetsukaeLauncher-linux-x64 SHA256SUMS.txt --repo Zetsukae/zetsukae.com
+ *   gh release create launcher-v0.3.0 ZetsukaeLauncherSetup.exe ZetsukaeLauncher-linux-x64 ZetsukaeLauncher.apk SHA256SUMS.txt --repo Zetsukae/zetsukae.com
  *
  * The Flatpak is the exception: it is in this repo's flatpak/ folder, which the
  * launcher's flatpak\build.ps1 fills. Push that folder to put a new version out.
@@ -34,6 +34,11 @@ window.ZETSUKAE = {
         text: 'No Flatpak? Get the plain program',
         note: 'Make it executable, then run it. This one updates itself.',
       },
+    },
+    android: {
+      url: 'https://github.com/Zetsukae/zetsukae.com/releases/latest/download/ZetsukaeLauncher.apk',
+      button: 'Download the .apk',
+      note: 'Open the file and allow your browser to install apps when Android asks. Play Protect may warn you, because the launcher is not from the Play Store.',
     },
   },
 };

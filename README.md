@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing to install.
 | File | What it is |
 | --- | --- |
 | `index.html` | Home page |
-| `launcher.html` | Launcher download page (Windows and Linux) |
+| `launcher.html` | Launcher download page (Windows, Linux and Android) |
 | `404.html` | Page shown for unknown addresses |
 | `css/style.css` | All styles; colours and fonts are variables at the top |
 | `js/config.js` | **Launcher download links** |
@@ -20,7 +20,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing to install.
 
 ## Publishing a launcher build
 
-Open `js/config.js` and fill in the `url` for Windows and/or Linux. While a `url`
+Open `js/config.js` and fill in the `url` of each system. While a `url`
 is empty, its button says "Not available yet".
 
 ## Preview locally

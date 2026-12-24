@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zetsukae Launcher – download for Windows and Linux</title>
-  <meta name="description" content="Download the Zetsukae Launcher for Windows or Linux.">
-  <meta property="og:title" content="Zetsukae Launcher – download for Windows and Linux">
-  <meta property="og:description" content="Download the Zetsukae Launcher for Windows or Linux.">
+  <title>Zetsukae Launcher – download for Windows, Linux and Android</title>
+  <meta name="description" content="Download the Zetsukae Launcher for Windows, Linux or Android.">
+  <meta property="og:title" content="Zetsukae Launcher – download for Windows, Linux and Android">
+  <meta property="og:description" content="Download the Zetsukae Launcher for Windows, Linux or Android.">
   <meta property="og:image" content="https://zetsukae.com/img/avatar.webp">
   <meta name="theme-color" content="#2b2730">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=9e6801c5">
+  <link rel="stylesheet" href="css/style.css?v=b6e43adf">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +39,7 @@
       <symbol id="github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
       <symbol id="os-windows" viewBox="0 0 24 24"><path d="M2 4.5l8.5-1.2v8.2H2zm9.7-1.4L22 1.6v9.9H11.7zM2 12.7h8.5v8.1L2 19.6zm9.7 0H22v9.8l-10.3-1.5z"/></symbol>
       <symbol id="os-linux" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.2C9.2 1.2 7.4 3.4 7.4 6.2c0 1.6.2 2.7-.7 4.2C5.4 12.6 4 15 4 17.6c0 1.7.9 3 2.4 3.7h11.2c1.5-.7 2.4-2 2.4-3.7 0-2.6-1.4-5-2.7-7.2-.9-1.5-.7-2.6-.7-4.2 0-2.8-1.8-5-4.6-5zM12 10.4c-2.1 0-3.6 2.5-3.6 5.4 0 2.3 1.4 4 3.6 4s3.6-1.7 3.6-4c0-2.9-1.5-5.4-3.6-5.4zM10.2 4.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM13.8 4.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 6.9l2 1.3-2 1.3-2-1.3z"/><path d="M4.2 20.2c1.7-.8 4-.5 5.200.9.6.7.1 1.7-.9 1.7H4.3c-1.5 0-1.7-1.9-.1-2.6zM19.8 20.2c-1.7-.8-4-.5-5.200.9-.6.7-.1 1.700.9 1.7h4.2c1.5 0 1.7-1.900.1-2.6z"/></symbol>
+      <symbol id="os-android" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.300 4.200a.7.7 0 0 1 1.200-.7l1.300 2.100a9.600 9.600 0 0 1 4.400 0l1.300-2.100a.7.7 0 0 1 1.200.7l-1.200 2a8.700 8.700 0 0 1 5 7.300H3.500a8.700 8.700 0 0 1 5-7.300zM8.600 9.200a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM15.400 9.200a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/><path d="M4.500 15h15v3.500a2.500 2.500 0 0 1-2.500 2.500H7a2.500 2.500 0 0 1-2.500-2.500z"/></symbol>
     </defs>
   </svg>
 
@@ -81,6 +82,14 @@
         <p class="yours">This looks like your system.</p>
         <span class="btn btn-off" data-download="linux" data-label="Linux">Not available yet</span>
       </article>
+
+      <article class="dl" data-platform="android">
+        <svg class="dl-icon" aria-hidden="true"><use href="#os-android"/></svg>
+        <h2>Android</h2>
+        <p class="req">Android 8 or newer, 64-bit</p>
+        <p class="yours">This looks like your system.</p>
+        <span class="btn btn-off" data-download="android" data-label="Android">Not available yet</span>
+      </article>
     </section>
 
     <p class="after wrap">Something not working? Write to <a href="mailto:contact@zetsukae.com">contact@zetsukae.com</a>.</p>
@@ -92,7 +101,7 @@
       <span><a href="https://github.com/Zetsukae">GitHub</a> &nbsp;/&nbsp; <a href="mailto:contact@zetsukae.com">contact@zetsukae.com</a></span>
     </div>
   </footer>
-  <script src="js/config.js?v=1acf976d"></script>
-  <script src="js/main.js?v=d2d1f693"></script>
+  <script src="js/config.js?v=60cb4f3b"></script>
+  <script src="js/main.js?v=0b734265"></script>
 </body>
 </html>

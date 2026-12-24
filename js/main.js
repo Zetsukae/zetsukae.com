@@ -101,7 +101,7 @@
   /* Point out the visitor's own system. */
   var uaData = navigator.userAgentData;
   var ua = ((uaData && uaData.platform) || navigator.platform || '') + ' ' + navigator.userAgent;
-  var mine = /android/i.test(ua) ? null : /win/i.test(ua) ? 'windows' : /linux|x11/i.test(ua) ? 'linux' : null;
+  var mine = /android/i.test(ua) ? 'android' : /win/i.test(ua) ? 'windows' : /linux|x11/i.test(ua) ? 'linux' : null;
   var card = mine && document.querySelector('.dl[data-platform="' + mine + '"]');
   if (card) card.classList.add('is-yours');
 })();
