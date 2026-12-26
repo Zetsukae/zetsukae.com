@@ -3,6 +3,8 @@
 The source of [zetsukae.com](https://zetsukae.com): a small hub that points to
 [Underfang](https://underfang.com) and to the Zetsukae Launcher downloads.
 
+The home page also lists my other projects.
+
 Plain HTML, CSS and JavaScript. No framework, no build step, nothing to install.
 
 ## Files
@@ -22,6 +24,14 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing to install.
 
 Open `js/config.js` and fill in the `url` of each system. While a `url`
 is empty, its button says "Not available yet".
+
+## Adding a project
+
+Copy one `<li class="project">` in `index.html` and put its icon in `img/projects/`.
+With `data-repo="owner/name"`, the download buttons come from that repo's newest
+GitHub release by themselves, one for each system found in the file names
+(`...windows...zip`, `.exe`, `.AppImage`, `.apk`). Without a release, the button
+stays as written in the page.
 
 ## Preview locally
 

@@ -32,6 +32,53 @@
   if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncBoil);
   startBoil();
 
+  /* Home page: a project with data-repo gets its download buttons from the newest
+     GitHub release (pre-releases count). One file for a system links straight to it;
+     several link to the release's page. If GitHub can't be read, the page stays as written. */
+  var systems = [
+    ['Android', /\.apk$|android/i],
+    ['Linux', /\.(appimage|flatpak|deb|rpm)$|linux/i],
+    ['Windows', /\.(exe|msi)$|windows|win(32|64)|[-_.]win[-_.]/i],
+  ];
+  var notADownload = /\.(sha256|sha512|sig|asc|txt|json|md)$|sha256sums|update|source|symbols/i;
+
+  function showRelease(project, release) {
+    var spot = project.querySelector('[data-release]');
+    var files = (release.assets || []).filter(function (file) { return !notADownload.test(file.name); });
+    if (!spot || !files.length) return;
+
+    var buttons = [];
+    function addButton(text, url) {
+      var link = document.createElement('a');
+      link.className = 'btn btn-star';
+      link.href = url;
+      link.textContent = text;
+      buttons.push(link);
+    }
+    systems.forEach(function (system) {
+      var mine = files.filter(function (file) {
+        var first = systems.filter(function (s) { return s[1].test(file.name); })[0];
+        return first === system;
+      });
+      if (mine.length) addButton('Download for ' + system[0], mine.length === 1 ? mine[0].browser_download_url : release.html_url);
+    });
+    if (!buttons.length) addButton('Download', release.html_url);
+    buttons.reverse().forEach(function (link) { spot.parentNode.insertBefore(link, spot); });
+    spot.remove();
+
+    var status = project.querySelector('.project-status');
+    if (status && release.tag_name) status.textContent += ', ' + release.tag_name;
+  }
+
+  if (window.fetch) {
+    document.querySelectorAll('[data-repo]').forEach(function (project) {
+      fetch('https://api.github.com/repos/' + project.getAttribute('data-repo') + '/releases?per_page=1', { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (answer) { return answer.ok ? answer.json() : []; })
+        .then(function (releases) { if (releases[0]) showRelease(project, releases[0]); })
+        .catch(function () {});
+    });
+  }
+
   /* Launcher page: turn placeholders into downloads when config.js has a url. */
   var slots = document.querySelectorAll('[data-download]');
   if (!slots.length) return;

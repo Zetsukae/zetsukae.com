@@ -220,6 +220,54 @@ a { color: inherit; }
 .platforms li { display: flex; align-items: center; gap: 0.5rem; }
 .platforms svg { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
 
+/* ── Projects: a list with a chalk line under each one ───── */
+.projects { padding-bottom: clamp(3rem, 7vw, 6rem); scroll-margin-top: 1.5rem; }
+.projects h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+
+.project-list { list-style: none; margin: 0; padding: 0; }
+
+.project {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 2rem;
+}
+.project::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14px; /* room for the filter to bend the line */
+  border-bottom: 2.5px solid var(--dust);
+  filter: url(#rough);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.project:last-child::after { content: none; }
+
+.project-icon { display: block; width: 6rem; height: 6rem; }
+.project h3 { font-size: clamp(1.5rem, 2.4vw, 1.75rem); }
+.project p { margin-top: 0.5rem; color: var(--dust); max-width: 54ch; }
+.project .project-status { margin-top: 0.35rem; color: var(--star); font-size: 1rem; }
+.project-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; }
+.project .project-label {
+  margin-top: 0;
+  padding: 0.1rem 0.7rem;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--chalk);
+  border: 2px solid var(--dust);
+  border-radius: 10px 13px 9px 14px;
+}
+.project .project-note { font-size: 1rem; }
+.project cite { font-style: normal; color: var(--chalk); }
+.project p a { color: var(--chalk); text-underline-offset: 0.25em; }
+.project p a:hover { color: var(--star); }
+.project .platforms { margin-top: 0.75rem; font-size: 1rem; }
+.project .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; max-width: 20rem; }
+
 /* ── Elsewhere ──────────────────────────────────────────── */
 .elsewhere {
   display: flex;
@@ -362,4 +410,11 @@ a { color: inherit; }
   .downloads { grid-template-columns: 1fr; }
   .dl.is-yours { order: -1; }
   .top nav { gap: 1.25rem; }
+  .project { grid-template-columns: 4.5rem minmax(0, 1fr); align-items: start; column-gap: 1.25rem; }
+  .project-icon { width: 4.5rem; height: 4.5rem; }
+  .project .actions { grid-column: 2; justify-content: flex-start; max-width: none; }
+}
+
+@media (max-width: 460px) {
+  .top { flex-wrap: wrap; gap: 0.25rem 1rem; }
 }
