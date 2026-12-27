@@ -38,10 +38,13 @@ its own page (Hourgate) has a "See more" link instead and only gets its version 
 ## Preview locally
 
 ```bash
-python3 -m http.server 4321
+python preview.py
 ```
 
 Then open http://localhost:4321.
+
+Pages have no `.html` in their address: GitHub Pages serves `hourgate.html` at
+`/hourgate`, and `preview.py` does the same here. Link to `/hourgate`, not `hourgate.html`.
 
 ## Deploy
 

@@ -1,6 +1,10 @@
 (function () {
   'use strict';
 
+  /* Old links end in .html. Show the clean address: /hourgate, not /hourgate.html. */
+  var old = /^\/(index|launcher|hourgate)\.html$/.exec(location.pathname);
+  if (old) history.replaceState(null, '', (old[1] === 'index' ? '/' : '/' + old[1]) + location.search + location.hash);
+
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Line boil: re-seed the chalk noise a few times a second so the

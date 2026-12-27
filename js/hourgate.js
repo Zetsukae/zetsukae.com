@@ -1,6 +1,10 @@
 (function () {
   'use strict';
 
+  /* Old links end in .html. Show the clean address: /hourgate, not /hourgate.html. */
+  var old = /^\/(index|launcher|hourgate)\.html$/.exec(location.pathname);
+  if (old) history.replaceState(null, '', (old[1] === 'index' ? '/' : '/' + old[1]) + location.search + location.hash);
+
   /* The trailer: a note until data-from, then a Play plate. YouTube is only
      loaded once somebody presses Play. */
   var screen = document.getElementById('screen');
