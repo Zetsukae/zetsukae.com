@@ -43,6 +43,9 @@
   var notADownload = /\.(sha256|sha512|sig|asc|txt|json|md)$|sha256sums|update|source|symbols/i;
 
   function showRelease(project, release) {
+    var status = project.querySelector('.project-status');
+    if (status && release.tag_name) status.textContent += ', ' + release.tag_name;
+
     var spot = project.querySelector('[data-release]');
     var files = (release.assets || []).filter(function (file) { return !notADownload.test(file.name); });
     if (!spot || !files.length) return;
@@ -65,9 +68,6 @@
     if (!buttons.length) addButton('Download', release.html_url);
     buttons.reverse().forEach(function (link) { spot.parentNode.insertBefore(link, spot); });
     spot.remove();
-
-    var status = project.querySelector('.project-status');
-    if (status && release.tag_name) status.textContent += ', ' + release.tag_name;
   }
 
   if (window.fetch) {

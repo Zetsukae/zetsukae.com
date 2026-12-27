@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hourgate – Ocarina of Time 3D and Majora’s Mask 3D on PC</title>
+  <meta name="description" content="Hourgate plays your own copies of Ocarina of Time 3D and Majora’s Mask 3D natively on Windows and Linux.">
+  <meta property="og:title" content="Hourgate">
+  <meta property="og:description" content="Both games on your PC, from one launcher. Windows and Linux. You need your own game files.">
+  <meta property="og:image" content="https://zetsukae.com/img/hourgate/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#100b07">
+  <link rel="icon" type="image/webp" href="img/hourgate/hourgate.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/hourgate.css?v=a658ce89">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="paper">
+    <nav class="tabs wrap" aria-label="Main">
+      <a class="home" href="index.html">zetsukae</a>
+      <a class="open" href="#top" aria-current="true">Hourgate</a>
+      <a href="#trailer">Trailer</a>
+      <a class="extra" href="#games">The games</a>
+      <a href="#download">Download</a>
+      <a class="extra" href="#artists">Artists wanted</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <img class="emblem" src="img/hourgate/hourgate.webp" alt="" width="512" height="512">
+        <h1>Hourgate</h1>
+        <p class="tagline">Both games on your PC, from one launcher.</p>
+        <p>It plays your own copies of <cite>Ocarina of Time 3D</cite> and <cite>Majora’s Mask 3D</cite> natively on Windows and Linux.</p>
+        <div class="plates">
+          <a class="plate gold" href="#download">Download</a>
+          <a class="plate" href="https://github.com/Zetsukae/Hourgate">GitHub</a>
+        </div>
+        <p class="small" id="version" hidden></p>
+      </div>
+    </section>
+
+    <div class="wood">
+      <!-- The trailer opens by itself at the time in data-from; js/hourgate.js does it. -->
+      <section class="wrap" id="trailer" aria-labelledby="trailer-title">
+        <h2 id="trailer-title">Trailer</h2>
+        <div class="screen" id="screen" data-video="iE8rFv4mncc" data-from="2027-01-03T17:15:00Z">
+          <div class="screen-text">
+            <p class="screen-title">The trailer will come in 2027.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="games" aria-labelledby="games-title">
+        <h2 id="games-title">The two games</h2>
+        <div class="games">
+          <article class="game hourwood">
+            <img src="img/hourgate/hourwood.webp" alt="" width="512" height="512" loading="lazy">
+            <div>
+              <h3>Hourwood</h3>
+              <p class="tagline">Ocarina of Time 3D on PC</p>
+              <p>One screen, a new interface, a free camera and modern controls. Needs the European or American version.</p>
+            </div>
+          </article>
+          <article class="game hourfall">
+            <img src="img/hourgate/hourfall.webp" alt="" width="512" height="512" loading="lazy">
+            <div>
+              <h3>Hourfall</h3>
+              <p class="tagline">Majora’s Mask 3D on PC</p>
+              <p>The same menus and controls, with one item button and a mask button. Needs the European version 1.1. It is newer and less tested.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" aria-labelledby="new-title">
+        <h2 id="new-title">What I changed</h2>
+        <ul class="slots">
+          <li class="slot"><h3>One screen</h3><p>A new pause menu with tabs, 3D previews of your items, a sharp full-screen map, and new dialogue boxes.</p></li>
+          <li class="slot"><h3>Modern controls</h3><p>Move the camera, jump, roll and sprint, with a controller or a keyboard.</p></li>
+          <li class="slot"><h3>One quick item</h3><p>One item in your hand, and you change it without opening the menu.</p></li>
+          <li class="slot"><h3>Cutscenes you can skip</h3><p>Press once, then a second time to confirm.</p></li>
+          <li class="slot"><h3>A smoother picture</h3><p>Less stutter when an area loads, and no ghosting in motion.</p></li>
+          <li class="slot"><h3>One launcher</h3><p>Pick a game, choose your game file, play. Both games are in the same window.</p></li>
+        </ul>
+      </section>
+
+      <div class="vine" aria-hidden="true"></div>
+
+      <section class="wrap" id="download" aria-labelledby="download-title">
+        <h2 id="download-title">Download</h2>
+        <p class="lead">Every file holds both Hourwood and Hourfall. No game is included: you need your own decrypted game files (<code>.3ds</code> or <code>.cci</code>).</p>
+        <!-- The Flatpak comes from launcher.zetsukae.com/flatpak/hourgate/. The other links always serve the newest release, as long as the files keep their names. -->
+        <div class="downloads">
+          <article class="slot" data-system="windows">
+            <h3>Windows</h3>
+            <p class="yours">This looks like your system.</p>
+            <a class="plate gold" href="https://github.com/Zetsukae/Hourgate/releases/latest/download/Hourgate-Setup.exe">Download the installer</a>
+            <p>Adds Hourgate to the Start menu. No administrator needed.</p>
+            <a class="plate" href="https://github.com/Zetsukae/Hourgate/releases/latest/download/Hourgate-Portable.exe">Download the portable one</a>
+            <p>Unpacks one folder and changes nothing else.</p>
+            <p class="small">Windows may say it doesn’t know the program, because the files are not signed. Choose “More info”, then “Run anyway”.</p>
+          </article>
+          <article class="slot" data-system="linux">
+            <h3>Linux</h3>
+            <p class="yours">This looks like your system.</p>
+            <a class="plate gold" href="flatpak/zetsukae-hourgate.flatpakref" download>Download the Flatpak</a>
+            <p>Open it with your software centre, or run the line below. It updates along with your other apps.</p>
+            <code class="command">flatpak install https://zetsukae.com/flatpak/zetsukae-hourgate.flatpakref</code>
+            <a class="plate" href="https://github.com/Zetsukae/Hourgate/releases/latest/download/Hourgate-Linux-x86_64.tar.xz">Download the archive</a>
+            <p>A folder to extract. Open <code>Hourgate</code> in it.</p>
+          </article>
+        </div>
+
+        <h3 class="gap">The first time</h3>
+        <ol class="steps">
+          <li>Open Hourgate and pick a game.</li>
+          <li>Choose your own game file and press <strong>Set up</strong>. It takes some minutes, once.</li>
+          <li>Press <strong>Play</strong>.</li>
+        </ol>
+
+        <h3 class="gap">Good to know</h3>
+        <ul class="notes">
+          <li>Leave about 10 GB free for both games.</li>
+          <li>The first time you visit a place, the picture can stop for a moment. It gets smoother as you play.</li>
+          <li>Tested on Windows 11 with an AMD card, and on a Linux laptop with Intel graphics. NVIDIA cards have not been tried.</li>
+          <li>The <a href="https://github.com/Zetsukae/Hourgate/blob/main/docs/USER_GUIDE.md">user guide</a> has the details, and <a href="https://github.com/Zetsukae/Hourgate/releases">the release page</a> has every file and its checksum.</li>
+        </ul>
+      </section>
+
+      <div class="vine" aria-hidden="true"></div>
+
+      <section class="wrap" id="artists" aria-labelledby="artists-title">
+        <h2 id="artists-title">AI used, artists wanted</h2>
+        <div class="prose">
+          <p>I used AI on this one, but I didn’t just tell it to do the job. I was programming on my side at the same time, and I decide what goes in.</p>
+          <p>All the assets made for Hourgate are generated by AI, and that includes the pictures on this page. They’re placeholders, so it at least has images, and I really want to change them into real human art. If you’re an artist and want to replace them with your own, I’d love that. One picture is already a big help, and your name goes in the credits.</p>
+          <p>What needs an artist:</p>
+          <ul class="notes">
+            <li>the three emblems: Hourgate, Hourwood and Hourfall</li>
+            <li>the launcher’s two backgrounds: the forest and the clock town</li>
+            <li>the paper, wood and frames of the menus</li>
+            <li>the button pictures inside the games</li>
+          </ul>
+          <p>Please send only art you made yourself, without AI and without pictures taken from Nintendo’s games.</p>
+          <div class="plates"><a class="plate gold" href="mailto:contact@zetsukae.com?subject=Art%20for%20Hourgate">Write to me</a></div>
+        </div>
+      </section>
+
+      <section class="wrap" aria-labelledby="thanks-title">
+        <h2 id="thanks-title">Made from TriAevum</h2>
+        <div class="prose">
+          <p>Hourgate is a modified version of <a href="https://github.com/coccofresco/TriAevum">TriAevum</a> by coccofresco and its contributors. The engine and most of what makes the games run are their work. Please don’t report Hourgate’s problems to them: <a href="mailto:contact@zetsukae.com?subject=Hourgate">write to me</a> instead.</p>
+          <p>It is free software under the GPL-3.0-or-later. Everyone else to thank is in <a href="https://github.com/Zetsukae/Hourgate#thanks">the project’s credits</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>A fan project, not affiliated with or endorsed by Nintendo or TriAevum. The Legend of Zelda belongs to Nintendo.</p>
+      <p><a href="index.html">zetsukae.com</a> &nbsp;/&nbsp; <a href="mailto:contact@zetsukae.com">contact@zetsukae.com</a></p>
+    </div>
+  </footer>
+  <script src="js/hourgate.js?v=11d1f8de"></script>
+</body>
+</html>

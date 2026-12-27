@@ -1,0 +1,200 @@
+/* Hourgate's page, in the look of its launcher. The colours are those of the launcher's
+   theme.rs; paper, wood, plates and backgrounds are its own pictures. */
+:root {
+  --base: #100b07;
+  --slot: #19120d;
+  --line: #7c5e3e;
+  --text: #f3ecde;
+  --weak: #c6b7a0;
+  --title: #e2be76;
+  --gold: #e8b852;
+  --ink: #1c1007;
+  --wrap: min(1080px, 100% - 3rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 7rem; }
+
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--text);
+  font: 500 1.25rem/1.5 "Alegreya Sans", "Trebuchet MS", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { font-weight: 700; line-height: 1.1; }
+img { display: block; height: auto; }
+cite { font-style: normal; }
+a { color: var(--gold); text-underline-offset: 0.2em; }
+a:hover { color: #fff; }
+code { font-size: 0.85em; padding: 0.1em 0.35em; background: #0e0906; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.wrap { width: var(--wrap); margin-inline: auto; }
+.small { font-size: 1.0625rem; color: var(--weak); }
+.tagline { color: var(--title); font-size: 1.375rem; }
+
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; padding: 0.5rem 1rem; background: var(--gold); color: var(--ink); }
+.skip:focus { top: 1rem; }
+
+/* ── The torn paper with the pages on it ─────────────────── */
+.paper { position: sticky; top: 0; z-index: 3; height: 4.25rem; }
+.paper::before, .paper::after { content: ""; position: absolute; top: 0; height: 6.8rem; pointer-events: none; z-index: -1; }
+.paper::before { left: 0; right: 10.5rem; background: url(../img/hourgate/paper.webp) right top / auto 100% repeat-x; }
+.paper::after { right: 0; width: 10.58rem; background: url(../img/hourgate/paper-end.webp) left top / 100% 100% no-repeat; }
+
+.tabs { display: flex; height: 100%; }
+.tabs a {
+  display: flex;
+  align-items: center;
+  padding: 0 1.1rem;
+  color: #faf4e6;
+  font-weight: 700;
+  font-size: 1.125rem;
+  white-space: nowrap;
+  text-decoration: none;
+  text-shadow: 0 1px 3px var(--ink), 0 0 2px var(--ink);
+}
+.tabs a:hover { color: #fff; text-shadow: 0 0 10px #fff8; }
+.tabs .home { padding-left: 0; }
+.tabs { position: relative; }
+.tabs a { position: relative; z-index: 1; }
+/* The red block: one piece that js/hourgate.js slides from tab to tab. */
+.tabs .block { position: absolute; left: 0; top: 0; bottom: -0.35rem; background: url(../img/hourgate/red.webp) center / 100% 100%; }
+
+/* ── Plates: pointed ends keep their shape, the middle stretches ── */
+.plates { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.plate {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.25rem;
+  min-width: 10rem;
+  padding: 0 2.25rem;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.plate::before, .plate::after { content: ""; position: absolute; z-index: -1; border-style: solid; border-color: transparent; }
+.plate::before {
+  inset: -0.25rem;
+  border-width: 0 2.125rem;
+  border-image: url(../img/hourgate/plate.webp) 0 68 fill / 0 2.125rem;
+  background: linear-gradient(var(--under, #1a130d) 0 0) center / calc(100% - 4rem) 80% no-repeat border-box; /* hides the seams between the three pieces */
+}
+.plate.gold { --under: #d99c30; color: var(--ink); }
+.plate.gold::before { border-image-source: url(../img/hourgate/plate-gold.webp); }
+.plate::after {
+  inset: -0.875rem;
+  border-width: 0 2.75rem;
+  border-image: url(../img/hourgate/plate-ring.webp) 0 88 fill / 0 2.75rem;
+  opacity: 0;
+}
+.plate:hover { color: #fff; }
+.plate.gold:hover { color: var(--ink); }
+.plate:hover::after, .plate:focus-visible::after { opacity: 1; }
+.plate:focus-visible { outline: none; }
+
+/* ── The two worlds ──────────────────────────────────────── */
+.hero { position: relative; margin-top: -4.25rem; padding: 7.5rem 1.5rem 4rem; display: grid; place-items: center; min-height: min(52rem, 100vh); isolation: isolate; overflow: hidden; }
+.hero::before, .hero::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50%; z-index: -2; background-size: cover; }
+.hero::before { left: 0; background-image: url(../img/hourgate/forest.webp); background-position: 100% 50%; border-right: 2px solid var(--title); }
+.hero::after { right: 0; background-image: url(../img/hourgate/clock-town.webp); background-position: 84% 50%; border-left: 2px solid var(--title); }
+.hero-text { position: relative; max-width: 36rem; text-align: center; text-shadow: 0 2px 6px var(--base), 0 0 3px var(--base); }
+.hero-text::before { content: ""; position: absolute; inset: 25% -4rem -3rem; z-index: -1; background: radial-gradient(closest-side, #100b07e6 45%, #100b0700); }
+.emblem { width: min(17rem, 60vw); margin: 0 auto; }
+h1 { font-size: clamp(3.75rem, 11vw, 6rem); }
+.hero .tagline { font-size: clamp(1.375rem, 3vw, 1.75rem); margin: 0.25rem 0 0.75rem; }
+.hero .plates { margin: 2rem 0 1.5rem; }
+.hero .plate { text-shadow: none; }
+.hero .small { color: var(--text); }
+
+/* ── The page of wood ────────────────────────────────────── */
+.wood { position: relative; padding-block: 1rem 4rem; border-top: 2px solid var(--line); background: url(../img/hourgate/wood.webp) center top / 1040px 720px; }
+.wood::before { content: ""; position: absolute; inset: 0 auto 0 0.75rem; width: 2.5rem; background: url(../img/hourgate/vine-down.webp) 0 0 / 100% auto repeat-y; pointer-events: none; }
+.wood section { position: relative; padding-top: 4rem; }
+
+h2 { font-size: clamp(2rem, 4.5vw, 2.5rem); color: var(--title); margin-bottom: 1.75rem; }
+h2::after { content: ""; display: block; width: min(20rem, 100%); height: 1.25rem; margin-top: 0.35rem; border: solid transparent; border-width: 0 1.5rem; border-image: url(../img/hourgate/rule.png) 0 48 fill / 0 1.5rem; }
+.wood h3 { font-size: 1.5rem; }
+.gap { margin: 2.5rem 0 0.75rem; color: var(--title); }
+.vine { height: 3.5rem; margin: 4rem auto 0; width: min(30rem, 80%); background: url(../img/hourgate/vine-across.webp) center / contain no-repeat; }
+
+.slot { border: 14px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M13 1h34l12 12v34L47 59H13L1 47V13z' fill='%2319120d' stroke='%237c5e3e' stroke-width='2'/%3E%3C/svg%3E") 14 fill; padding: 0.35rem 0.75rem; }
+.slot p { color: var(--weak); }
+
+/* The trailer */
+.screen { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border: 2px solid var(--line); background: url(../img/hourgate/cover.webp) center / cover; }
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.screen-text { padding: 1.25rem 2rem; margin: 1rem; max-width: 34rem; text-align: center; background: #100b07e0; border: 1px solid var(--line); }
+.screen-text p { color: var(--weak); }
+.screen-text .screen-title { color: var(--text); font-weight: 700; font-size: clamp(1.25rem, 3vw, 1.625rem); line-height: 1.25; }
+
+/* The games */
+.games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.game { display: flex; flex-direction: column; justify-content: flex-end; min-height: 32rem; border: 2px solid var(--line); background-size: cover; }
+.game > img { width: 9rem; margin: auto auto 1rem 1.5rem; }
+.game > div { padding: 5rem 1.75rem 1.75rem; margin-top: -5.5rem; background: linear-gradient(#100b0700, #100b07f2 5rem); }
+.game > img { position: relative; z-index: 1; margin-bottom: 0.5rem; }
+.game h3 { font-size: 2.25rem; }
+.game p:last-child { margin-top: 0.5rem; min-height: 4.5em; }
+.hourwood { background-image: url(../img/hourgate/forest.webp); background-position: 88% 50%; }
+.hourfall { background-image: url(../img/hourgate/clock-town.webp); background-position: 82% 50%; }
+
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.slots p { margin-top: 0.4rem; }
+
+.lead { max-width: 44rem; margin-bottom: 1.75rem; }
+.downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.downloads .plate { margin: 1.5rem 0.5rem 0.75rem; }
+.downloads .command { display: block; margin-top: 0.6rem; padding: 0.5rem 0.75rem; user-select: all; }
+.downloads .yours { display: none; color: var(--title); }
+.is-yours .yours { display: block; }
+.downloads .small { margin-top: 1rem; }
+
+.steps, .notes { padding-left: 1.4rem; max-width: 44rem; }
+.steps li, .notes li { margin-top: 0.4rem; }
+.steps ::marker, .notes ::marker { color: var(--gold); font-weight: 700; }
+.prose { max-width: 44rem; }
+.prose > p { margin-top: 1rem; }
+.prose > p:first-child { margin-top: 0; }
+.prose .plates { justify-content: flex-start; margin: 2rem 0.5rem 0; }
+
+footer { padding-block: 1.75rem; border-top: 2px solid var(--line); color: var(--weak); font-size: 1.0625rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+footer a { color: var(--weak); }
+
+@media (max-width: 1180px) { .wood::before { display: none; } }
+@media (max-width: 860px) {
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .downloads { grid-template-columns: minmax(0, 1fr); }
+  .is-yours { order: -1; }
+  .tabs .extra { display: none; }
+}
+@media (max-width: 640px) {
+  :root { --wrap: min(1080px, 100% - 2rem); }
+  body { font-size: 1.1875rem; }
+  .hero::before, .hero::after { background-position-x: 81%; }
+  .paper { height: 3.5rem; }
+  .paper::before { right: 0; height: 5.6rem; }
+  .paper::after { display: none; }
+  .tabs a { padding: 0 0.7rem; font-size: 1.0625rem; }
+  .games, .slots { grid-template-columns: minmax(0, 1fr); }
+  .game { min-height: 27rem; }
+  .screen { aspect-ratio: auto; min-height: 16rem; }
+  .screen.playing { aspect-ratio: 16 / 9; min-height: 0; }
+  .downloads .plate { min-width: 0; padding-inline: 1.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .tabs .block.moves { transition: transform 0.35s cubic-bezier(0.3, 0, 0.2, 1), width 0.35s cubic-bezier(0.3, 0, 0.2, 1); }
+}

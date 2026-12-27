@@ -12,13 +12,14 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing to install.
 | File | What it is |
 | --- | --- |
 | `index.html` | Home page |
+| `hourgate.html` | Hourgate's own page, with `css/hourgate.css`, `js/hourgate.js` and `img/hourgate/` |
 | `launcher.html` | Launcher download page (Windows, Linux and Android) |
 | `404.html` | Page shown for unknown addresses |
 | `css/style.css` | All styles; colours and fonts are variables at the top |
 | `js/config.js` | **Launcher download links** |
 | `js/main.js` | Chalk animation and download buttons |
 | `downloads/` | Optional place for launcher builds |
-| `flatpak/` | The Linux Flatpak and its updates, made by the launcher's `flatpak\build.ps1`; never edit by hand |
+| `flatpak/` | The Linux Flatpak and its updates, made by the launcher's `flatpak\build.ps1`; never edit by hand. `zetsukae-hourgate.flatpakref` is Hourgate's: its files are too big for GitHub Pages and are on launcher.zetsukae.com |
 
 ## Publishing a launcher build
 
@@ -31,7 +32,8 @@ Copy one `<li class="project">` in `index.html` and put its icon in `img/project
 With `data-repo="owner/name"`, the download buttons come from that repo's newest
 GitHub release by themselves, one for each system found in the file names
 (`...windows...zip`, `.exe`, `.AppImage`, `.apk`). Without a release, the button
-stays as written in the page.
+stays as written in the page. The button to fill has `data-release`; a project with
+its own page (Hourgate) has a "See more" link instead and only gets its version number.
 
 ## Preview locally
 
