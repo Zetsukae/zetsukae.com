@@ -280,6 +280,19 @@ a { color: inherit; }
 .elsewhere a { color: var(--chalk); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
 .elsewhere a:hover { color: var(--star); }
 
+/* ── Support ────────────────────────────────────────────── */
+.support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+  scroll-margin-top: 1.5rem;
+}
+.support h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+.support p { margin-top: 0.75rem; color: var(--dust); max-width: 46ch; }
+
 /* ── Launcher page ──────────────────────────────────────── */
 .page-head { padding-block: clamp(2rem, 5vw, 4rem) 2.5rem; }
 .page-head h1 { font-size: clamp(2.75rem, 8vw, 5.5rem); font-weight: 700; filter: url(#boil); }
