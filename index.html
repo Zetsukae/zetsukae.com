@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2c21f79a">
+  <link rel="stylesheet" href="css/style.css?v=2091f3b4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -104,16 +104,81 @@
       </div>
     </section>
 
-    <!-- To add a project, copy one <li class="project">. With data-repo, main.js reads the
+    <!-- Two folders, Games and Apps. Each shows two projects; the others go in its
+         <details class="more">. To add a project, copy one <li class="project">. With data-repo, main.js reads the
          repo's newest GitHub release and makes the download button for each system. -->
     <section class="projects wrap" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">My projects</h2>
-      <ul class="project-list">
+      <section class="folder" aria-labelledby="folder-games">
+        <h3 class="folder-tab" id="folder-games">Games</h3>
+        <ul class="project-list">
+        <li class="project">
+          <img class="project-icon" src="img/projects/hors-champ.webp" alt="" width="256" height="256" loading="lazy">
+          <div class="project-text">
+            <h4>Hors Champ</h4>
+            <p class="project-status">Out 7 January 2027</p>
+            <p>A short game about not saying it. A quiet house, a classroom, one summer week in Marseille, and a message he types, looks at, and deletes. Free, on itch.io and in my launcher.</p>
+            <ul class="platforms" aria-label="Available for">
+              <li><svg aria-hidden="true"><use href="#os-windows"/></svg>Windows</li>
+              <li><svg aria-hidden="true"><use href="#os-linux"/></svg>Linux</li>
+              <li><svg aria-hidden="true"><use href="#os-android"/></svg>Android</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.youtube.com/watch?v=LcY5-Zjwyg8">Watch the teaser</a>
+            <a class="btn" href="/launcher">Get the launcher</a>
+          </div>
+        </li>
+        <li class="project">
+          <img class="project-icon" src="img/projects/underfang-prologue.webp" alt="" width="256" height="256" loading="lazy">
+          <div class="project-text">
+            <h4>Underfang: Prologue</h4>
+            <p class="project-status">Out 27 January 2027</p>
+            <p>The prologue to Underfang. Free, on Steam and in my launcher.</p>
+            <ul class="platforms" aria-label="Available for">
+              <li><svg aria-hidden="true"><use href="#os-windows"/></svg>Windows</li>
+              <li><svg aria-hidden="true"><use href="#os-linux"/></svg>Linux</li>
+              <li><svg aria-hidden="true"><use href="#os-android"/></svg>Android</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://store.steampowered.com/app/5072400/Underfang_PROLOGUE/">Wishlist on Steam</a>
+            <a class="btn" href="/launcher">Get the launcher</a>
+          </div>
+        </li>
+        </ul>
+        <details class="more">
+          <summary class="btn"><span class="more-closed">Show more :]</span><span class="more-open">Show less</span></summary>
+        <ul class="project-list">
+        <li class="project">
+          <img class="project-icon" src="img/projects/tadg.webp" alt="" width="256" height="256" loading="lazy">
+          <div class="project-text">
+            <h4>The Amazing Digital Game</h4>
+            <p class="project-status">Out now</p>
+            <p>An unofficial fan game of The Amazing Digital Circus. Free, on itch.io and in my launcher.</p>
+            <ul class="platforms" aria-label="Available for">
+              <li><svg aria-hidden="true"><use href="#os-windows"/></svg>Windows</li>
+              <li><svg aria-hidden="true"><use href="#os-linux"/></svg>Linux</li>
+              <li><svg aria-hidden="true"><use href="#os-android"/></svg>Android</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn btn-star" href="https://zetsukae.itch.io/tadg">Download on itch.io</a>
+            <a class="btn" href="/launcher">Install via the launcher</a>
+          </div>
+        </li>
+        </ul>
+        </details>
+      </section>
+
+      <section class="folder" aria-labelledby="folder-apps">
+        <h3 class="folder-tab" id="folder-apps">Apps</h3>
+        <ul class="project-list">
         <li class="project" data-repo="Zetsukae/Hourgate">
           <img class="project-icon" src="img/projects/hourgate.webp" alt="" width="256" height="256" loading="lazy">
           <div class="project-text">
             <div class="project-name">
-              <h3>Hourgate</h3>
+              <h4>Hourgate</h4>
               <p class="project-label">AI used</p>
             </div>
             <p class="project-status">Out now</p>
@@ -132,43 +197,29 @@
             </a>
           </div>
         </li>
-
-        <li class="project">
-          <img class="project-icon" src="img/projects/underfang-prologue.webp" alt="" width="256" height="256" loading="lazy">
+        <li class="project" data-repo="Zetsukae/winrapple">
+          <img class="project-icon" src="img/projects/winrapple.webp" alt="" width="256" height="256" loading="lazy">
           <div class="project-text">
-            <h3>Underfang: Prologue</h3>
-            <p class="project-status">Out 27 January 2027</p>
-            <p>The prologue to Underfang. Free, on Steam and in my launcher.</p>
-            <ul class="platforms" aria-label="Available for">
-              <li><svg aria-hidden="true"><use href="#os-windows"/></svg>Windows</li>
-              <li><svg aria-hidden="true"><use href="#os-linux"/></svg>Linux</li>
-              <li><svg aria-hidden="true"><use href="#os-android"/></svg>Android</li>
-            </ul>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://store.steampowered.com/app/5072400/Underfang_PROLOGUE/">Wishlist on Steam</a>
-            <a class="btn" href="/launcher">Get the launcher</a>
-          </div>
-        </li>
-
-        <li class="project">
-          <img class="project-icon" src="img/projects/tadg.webp" alt="" width="256" height="256" loading="lazy">
-          <div class="project-text">
-            <h3>The Amazing Digital Game</h3>
+            <div class="project-name">
+              <h4>winrapple</h4>
+              <p class="project-label">AI used</p>
+            </div>
             <p class="project-status">Out now</p>
-            <p>An unofficial fan game of The Amazing Digital Circus. Free, on itch.io and in my launcher.</p>
+            <p>Windows, redrawn to feel more like Apple: a dock, a file manager, widgets and small tools. A fork of <a href="https://github.com/HuhDept/WinRust">WinRust</a> by HuhDept.</p>
+            <p class="project-note">It replaces parts of Windows, like the taskbar, so please <a href="https://github.com/Zetsukae/winrapple#readme">read the page on GitHub</a> before you install it.</p>
             <ul class="platforms" aria-label="Available for">
               <li><svg aria-hidden="true"><use href="#os-windows"/></svg>Windows</li>
-              <li><svg aria-hidden="true"><use href="#os-linux"/></svg>Linux</li>
-              <li><svg aria-hidden="true"><use href="#os-android"/></svg>Android</li>
             </ul>
           </div>
           <div class="actions">
-            <a class="btn btn-star" href="https://zetsukae.itch.io/tadg">Download on itch.io</a>
-            <a class="btn" href="/launcher">Install via the launcher</a>
+            <a class="btn btn-star" href="https://github.com/Zetsukae/winrapple/releases/latest" data-release>Download on GitHub</a>
+            <a class="btn btn-icon" href="https://github.com/Zetsukae/winrapple" aria-label="winrapple on GitHub" title="winrapple on GitHub">
+              <svg width="24" height="24" fill="currentColor" aria-hidden="true"><use href="#github"/></svg>
+            </a>
           </div>
         </li>
-      </ul>
+        </ul>
+      </section>
 
       <p class="elsewhere">
         <span>Also me:</span>

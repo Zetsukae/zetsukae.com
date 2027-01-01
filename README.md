@@ -28,6 +28,9 @@ is empty, its button says "Not available yet".
 
 ## Adding a project
 
+Projects are in two folders, Games and Apps. Each shows two; from the third on they go in
+its `<details class="more">` ("Show more :]"), copied from the Games folder.
+
 Copy one `<li class="project">` in `index.html` and put its icon in `img/projects/`.
 With `data-repo="owner/name"`, the download buttons come from that repo's newest
 GitHub release by themselves, one for each system found in the file names

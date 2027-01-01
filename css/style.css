@@ -34,7 +34,7 @@ body {
 
 main { flex: 1; }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--display);
   font-weight: 600;
@@ -220,9 +220,34 @@ a { color: inherit; }
 .platforms li { display: flex; align-items: center; gap: 0.5rem; }
 .platforms svg { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
 
-/* ── Projects: a list with a chalk line under each one ───── */
+/* ── Projects: two folders, a chalk line between projects ── */
 .projects { padding-bottom: clamp(3rem, 7vw, 6rem); scroll-margin-top: 1.5rem; }
 .projects h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+
+.folder {
+  position: relative;
+  margin-top: 5.5rem;
+  padding: 0.5rem clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--board-deep);
+  border-radius: 0 26px 20px 28px;
+}
+.folder-tab {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px); /* no gap between the tab and the folder */
+  padding: 0.8rem 1.75rem 0.6rem 1.5rem;
+  background: var(--board-deep);
+  border-radius: 18px 22px 0 0;
+  color: var(--star);
+  font-size: clamp(1.375rem, 2.4vw, 1.625rem);
+}
+
+.more { display: flex; flex-direction: column; align-items: stretch; padding-bottom: 1.5rem; }
+.more summary { order: 1; align-self: flex-start; list-style: none; cursor: pointer; } /* under the projects it opens */
+.project-list:has(+ .more[open]) .project:last-child::after { content: ""; }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] .more-closed,
+.more:not([open]) .more-open { display: none; }
 
 .project-list { list-style: none; margin: 0; padding: 0; }
 
@@ -247,7 +272,7 @@ a { color: inherit; }
 .project:last-child::after { content: none; }
 
 .project-icon { display: block; width: 6rem; height: 6rem; }
-.project h3 { font-size: clamp(1.5rem, 2.4vw, 1.75rem); }
+.project h4 { font-size: clamp(1.5rem, 2.4vw, 1.75rem); }
 .project p { margin-top: 0.5rem; color: var(--dust); max-width: 54ch; }
 .project .project-status { margin-top: 0.35rem; color: var(--star); font-size: 1rem; }
 .project-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; }
